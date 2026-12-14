@@ -1,6 +1,18 @@
 # CHANGELOG
 
 
+## v1.0.16 (2026-12-14)
+
+### Bug Fixes
+
+- **xml-converter**: Explain XML conversion flow
+  ([`5a9d894`](https://github.com/anogowski/data-to-xml/commit/5a9d89473ff3fb9e32e46f5474e1e3220c3ef04d))
+
+Add educational comments around recursion, XML assembly, and output formatting.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+
 ## v1.0.15 (2026-12-14)
 
 ### Bug Fixes
