@@ -90,7 +90,6 @@ count = true
 [tool.pytest.ini_options]
 minversion = "9.0.2"
 testpaths = ["tests"]
-pythonpath = ["src"]
 addopts = [
 	"-ra",
 	"--strict-markers",

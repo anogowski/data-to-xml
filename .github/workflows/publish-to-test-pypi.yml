@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   semantic-release:
     name: Semantic release 🏷️
@@ -18,13 +21,13 @@ jobs:
       tag: ${{ steps.release.outputs.tag }}
 
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
           token: ${{ secrets.RELEASE_TOKEN }}
       - name: Python Semantic Release
         id: release
-        uses: python-semantic-release/python-semantic-release@v9
+        uses: python-semantic-release/python-semantic-release@51dd41d26145324a15d16a2f4e855af94c4da055 # v9.21.2
         with:
           github_token: ${{ secrets.RELEASE_TOKEN }}
           git_committer_name: "github-actions[bot]"
@@ -32,7 +35,9 @@ jobs:
 
   test:
     name: Test (Python ${{ matrix.python-version }})
-    needs: semantic-release
+    needs:
+      - semantic-release
+      - build
     if: needs.semantic-release.outputs.released == 'true'
     runs-on: ubuntu-latest
     strategy:
@@ -41,46 +46,79 @@ jobs:
         include:
           - python-version: "3.11"
             toxenv: "py311"
+            pytest-version: "9.0.2"
+          - python-version: "3.11"
+            toxenv: "py311"
+            pytest-version: "9.2.0"
           - python-version: "3.12"
             toxenv: "py312"
+            pytest-version: "9.0.2"
+          - python-version: "3.12"
+            toxenv: "py312"
+            pytest-version: "9.2.0"
           - python-version: "3.13"
             toxenv: "py313"
+            pytest-version: "9.0.2"
+          - python-version: "3.13"
+            toxenv: "py313"
+            pytest-version: "9.2.0"
+          - python-version: "3.14"
+            toxenv: "py314"
+            pytest-version: "9.0.2"
+          - python-version: "3.14"
+            toxenv: "py314"
+            pytest-version: "9.2.0"
+          - python-version: "3.15"
+            toxenv: "py315"
+            pytest-version: "9.0.2"
+          - python-version: "3.15"
+            toxenv: "py315"
+            pytest-version: "9.2.0"
 
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
           ref: ${{ needs.semantic-release.outputs.tag }}
+          persist-credentials: false
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@main
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.3.0
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install tox
-        run: python -m pip install tox
+      - name: Install uv
+        run: python -m pip install uv==0.12.2
+      - name: Download built wheel
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
       - name: Run tests
-        run: tox -e ${{ matrix.toxenv }}
+        run: uv run --no-project --python ${{ matrix.python-version }} --with pytest==${{ matrix.pytest-version }} --with dist/*.whl pytest tests/
 
   build:
     name: Build distribution 📦
     needs: semantic-release
     if: needs.semantic-release.outputs.released == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
           ref: ${{ needs.semantic-release.outputs.tag }}
+          persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@main
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.3.0
         with:
           python-version: "3.x"
-      - name: Install build
-        run: python -m pip install build
+      - name: Install uv
+        run: python -m pip install uv==0.12.2
       - name: Build a binary wheel and a source tarball
-        run: python3 -m build
+        run: uv build --out-dir dist
       - name: Store the distribution packages
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-package-distributions
           path: dist/
@@ -94,18 +132,18 @@ jobs:
 
     steps:
       - name: Download all the dists
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-package-distributions
           path: dist/
       - name: Sign the dists with Sigstore
-        uses: sigstore/gh-action-sigstore-python@main
+        uses: sigstore/gh-action-sigstore-python@8ed1c6e3c94e6add88692bf72d5b74f3b9f88dcf # main
         with:
           inputs: >-
             ./dist/*.tar.gz
             ./dist/*.whl
       - name: Upload signed packages and signatures
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-package-signatures
           path: dist/
@@ -124,12 +162,12 @@ jobs:
 
     steps:
       - name: Download all the dists
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-package-distributions
           path: dist/
       - name: Publish distribution 📦 to TestPyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
           verbose: true
@@ -148,12 +186,12 @@ jobs:
 
     steps:
       - name: Download all the dists
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-package-distributions
           path: dist/
       - name: Publish distribution 📦 to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           verbose: true
 
@@ -169,7 +207,7 @@ jobs:
 
     steps:
       - name: Download signed packages and signatures
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-package-signatures
           path: dist/

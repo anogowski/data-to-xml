@@ -20,21 +20,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@main
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.3.0
         with:
           python-version: "3.x"
-      - name: Install MkDocs dependencies
-        run: python -m pip install mkdocs mkdocstrings[python]
+      - name: Install uv
+        run: python -m pip install uv==0.12.2
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@main
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # main
       - name: Build MkDocs site
-        run: mkdocs build --strict
+        run: uv run --locked --group docs mkdocs build --strict
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@main
+        uses: actions/upload-pages-artifact@5f327015a708106f6f1b7c9a633901af30fe80cb # main
         with:
           path: site/
 
@@ -49,4 +50,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@main
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # main
