@@ -30,7 +30,7 @@ Features
 Requirements
 ------------
 
-* Python 3.11
+* Python 3.11 through 3.15
 
 
 Installation
@@ -48,8 +48,10 @@ Usage
 
 Contributing
 ------------
-Contributions are very welcome. Tests can be run with `tox`_, please ensure
-the coverage at least stays the same before you submit a pull request.
+Contributions are very welcome. Install the development environment with
+``uv sync --all-extras --all-groups`` and run the test matrix with
+``uv run tox``. Please ensure coverage stays the same before you submit a
+pull request.
 
 License
 -------

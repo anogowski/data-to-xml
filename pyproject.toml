@@ -1,6 +1,7 @@
 [build-system]
-requires = ["setuptools>=61.0.0", "wheel>=0.44.0", "setuptools_scm[toml]>=3.4"]
+requires = ["setuptools>=77.0.0", "wheel>=0.44.0", "setuptools_scm[toml]>=9.2.0"]
 build-backend = "setuptools.build_meta"
+
 [tool.setuptools_scm]
 write_to = "src/data_to_xml/version.py"
 
@@ -24,7 +25,8 @@ readme = { file = "README.rst", content-type = "text/x-rst" }
 requires-python = ">=3.11"
 authors = [{ name = "Adam Nogowski", email = "anogowski@live.com" }]
 maintainers = [{ name = "Adam Nogowski", email = "anogowski@live.com" }]
-license = { file = "LICENSE" }
+license = "BSD-3-Clause OR MPL-2.0"
+license-files = ["LICENSE"]
 classifiers = [
 	"Development Status :: 5 - Production/Stable",
 	"Intended Audience :: Developers",
@@ -33,20 +35,126 @@ classifiers = [
 	"Programming Language :: Python :: 3.11",
 	"Programming Language :: Python :: 3.12",
 	"Programming Language :: Python :: 3.13",
+	"Programming Language :: Python :: 3.14",
+	"Programming Language :: Python :: 3.15",
 	"Programming Language :: Python :: 3 :: Only",
 	"Programming Language :: Python :: Implementation :: CPython",
 	"Programming Language :: Python :: Implementation :: PyPy",
-	"License :: OSI Approved :: BSD License",
-	"License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
 ]
+
 [project.urls]
 Repository = "https://github.com/anogowski/data-to-xml"
 Homepage = "https://pypi.org/project/data-to-xml"
+
 [project.entry-points.dict_to_xml]
 dict-to-xml = "xml_converter"
 
 [project.optional-dependencies]
-dev = ["twine", "build", "readme_renderer[rst]"]
+dev = [
+	"build>=1.2.2.post1",
+	"readme-renderer[rst]>=44.0",
+	"twine>=5.1.1",
+]
+docs = [
+	"mkdocs>=1.6.1",
+	"mkdocstrings[python]>=1.0.4",
+]
+
+[dependency-groups]
+test = [
+	"pytest>=9.0.2",
+	"tox>=4.23.2",
+	"tox-uv>=1.33.1",
+]
+dev = [
+	{include-group = "test"},
+	"ruff>=0.15.15",
+	"ty>=0.0.1a20",
+	"build>=1.2.2.post1",
+	"readme-renderer[rst]>=44.0",
+	"twine>=5.1.1",
+]
+docs = [
+	"mkdocs>=1.6.1",
+	"mkdocstrings[python]>=1.0.4",
+]
+
+[tool.uv]
+package = true
+
+[tool.codespell]
+builtin = "clear,usage,en-GB_to_en-US"
+write-changes = true
+count = true
+
+[tool.pytest.ini_options]
+minversion = "9.0.2"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+	"-ra",
+	"--strict-markers",
+	"--strict-config",
+	"--showlocals",
+	"--tb=auto",
+	"--junitxml=./output/reports/pytest.xml",
+]
+cache_dir = "./output/.pycache"
+markers = [
+	"slow: marks tests as slow",
+	"flaky: marks tests as flaky",
+	"integration: marks integration tests",
+	"unit: marks unit tests",
+]
+norecursedirs = [
+	"src",
+	"docs",
+	".venv",
+	".github",
+]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py311"
+preview = true
+output-prefer-rule-codes = false
+
+[tool.ruff.lint]
+select = [
+	"E",
+	"W",
+	"F",
+	"I",
+	"B",
+	"UP",
+	"D",
+]
+ignore = [
+	"W191",
+	"D420",
+	"D206",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.rules]
+unused-ignore-comment = "warn"
+possibly-unresolved-reference = "error"
+invalid-argument-type = "error"
+invalid-explicit-return = "error"
 
 [tool.semantic_release]
 # Let setuptools_scm own the version string — PSR only creates the git tag.
