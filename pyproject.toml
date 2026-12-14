@@ -52,7 +52,6 @@ dict-to-xml = "xml_converter"
 [project.optional-dependencies]
 dev = [
 	"build>=1.2.2.post1",
-	"readme-renderer[rst]>=44.0",
 	"twine>=5.1.1",
 ]
 docs = [
@@ -71,7 +70,6 @@ dev = [
 	"ruff>=0.15.15",
 	"ty>=0.0.1a20",
 	"build>=1.2.2.post1",
-	"readme-renderer[rst]>=44.0",
 	"twine>=5.1.1",
 ]
 docs = [
