@@ -1,6 +1,10 @@
 # Release process
 
 1. Run `uv build --out-dir dist` and `uv run twine check dist/*`.
-2. Create a commit on the `main` branch.
-3. Create a version tag in the form `vX.Y.Z`, for example `v1.0.9`.
-4. Push the commit and tag with `git push --atomic origin main v1.0.9`.
+2. Merge changes with a conventional commit message into `main`.
+3. Check the release workflow. Semantic-release determines the version,
+   updates the changelog, and creates the tag and GitHub release.
+4. Verify that the workflow tests the built wheel and publishes the
+   distributions to TestPyPI and PyPI.
+
+Do not create the release tag manually; semantic-release manages it.

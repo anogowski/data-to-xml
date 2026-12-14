@@ -27,7 +27,7 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN }}
       - name: Python Semantic Release
         id: release
-        uses: python-semantic-release/python-semantic-release@51dd41d26145324a15d16a2f4e855af94c4da055 # v9.21.2
+        uses: python-semantic-release/python-semantic-release@21ed7fa03e4a17ac49406eff4b60d5ad050fbdc2 # v9.21.2
         with:
           github_token: ${{ secrets.RELEASE_TOKEN }}
           git_committer_name: "github-actions[bot]"
