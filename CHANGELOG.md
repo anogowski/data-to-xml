@@ -1,6 +1,44 @@
 # CHANGELOG
 
 
+## v1.0.15 (2026-12-14)
+
+### Bug Fixes
+
+- Pin semantic release action to allowed commit
+  ([`56d0e43`](https://github.com/anogowski/data-to-xml/commit/56d0e4334a52b3de4758d93effe2ab21cd8b6f50))
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+### Build System
+
+- Migrate project to the Astral toolchain
+  ([`2317a2c`](https://github.com/anogowski/data-to-xml/commit/2317a2c45018cc992da903fcc38b5d9be3a8445b))
+
+Move dependencies and test configuration into pyproject.toml, generate a uv lockfile, and align
+  source and tests with Ruff and ty.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+- Remove stale dependency configuration
+  ([`2302b97`](https://github.com/anogowski/data-to-xml/commit/2302b9777d87c45a5b373d58f8556cf67dca7213))
+
+Remove the unsupported readme-renderer extra, delete obsolete requirements files, and update the
+  release guide to uv.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+### Continuous Integration
+
+- Harden workflows and use uv
+  ([`08ebdde`](https://github.com/anogowski/data-to-xml/commit/08ebdde449537bae2ed1e778d3987c9ab6f0245b))
+
+Pin Actions to immutable commits, restrict token permissions, test Python 3.11 through 3.15 with
+  pytest minimum and latest, and build distributions with uv.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+
 ## v1.0.14 (2026-05-17)
 
 
